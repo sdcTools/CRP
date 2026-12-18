@@ -49,8 +49,8 @@ int X_unloadsubproblem(void);
 int X_solvesubproblem(int,int,double,double*,double*,double*);
 
 
-int X_loadsubproblem(lb,ub)
-double *lb,*ub;
+int X_loadsubproblem(double *lb, double *ub)
+//double *lb,*ub;
 {
 	int        k;
 	int        status,newnz;
@@ -232,10 +232,10 @@ int X_unloadsubproblem()
 }
 
 
-int X_solvesubproblem(sense,var,bound,objval,dj,dual)
-int sense,var;
-double bound;
-double *objval,*dj,*dual;
+int X_solvesubproblem(int sense, int var, double bound,double *objval, double *dj, double *dual)
+//int sense,var;
+//double bound;
+//double *objval,*dj,*dual;
 {
 	//int    k,status,lpstatus,nels;
         int    k,lpstatus,nels;

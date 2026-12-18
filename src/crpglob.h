@@ -10,6 +10,9 @@
 /*                                                  */
 /****************************************************/
 
+#ifndef __CRPGLOB_H
+#define __CRPGLOB_H
+
 #include "crpdefns.h"
 
 
@@ -51,3 +54,5 @@ static float          CRPtime3=-1.0;
 static int            CRPnodes;
 static int            CRPaudit = -1;
 #endif
+
+#endif // #ifndef CRPGLOB_H

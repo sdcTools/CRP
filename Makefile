@@ -2,7 +2,7 @@
 # Makefile for building: Crplib.dll
 # use "make 32BIT=true" to compile for 32 bit system
 # use "make SOLVER=foo" to compile only for selected LP-solvers
-#	    where foo s a comma separated list
+#	    where foo is a comma seperated list
 #	    Allowed solvers: CP=Cplex, XP=Xpress, SC=SCIP
 #	    So e.g. "make SOLVER=SC,CP" would only compile for Cplex and SCIP
 ######################################################################################
@@ -25,13 +25,15 @@ ifeq ($(32BIT), false) # 64 bit assumed
     ARCH         = x86_64
     CND_PLATFORM = MinGW-Windows64
     DEFINES      += -Dcplex8
-    GNUDIR       = C:/Progra~1/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin
+    #GNUDIR       = C:/Progra~1/mingw-w64/x86_64-8.1.0-posix-seh-rt_v6-rev0/mingw64/bin
+    GNUDIR	 = C:/Program~1/mingw-w64/x86_64-16.2.0-release-posix-seh-ucrt-rt_v14-rev1/mingw64/bin
 else
     BITS         = -m32
     ARCH         = x86
     CND_PLATFORM = MinGW-Windows
     DEFINES      += -Dcplex8
-    GNUDIR       = C:/Progra~2/mingw-w64/i686-8.1.0-win32-sjlj-rt_v6-rev0/mingw32/bin
+    #GNUDIR       = C:/Progra~2/mingw-w64/i686-8.1.0-win32-sjlj-rt_v6-rev0/mingw32/bin
+    GNUDIR	 = C:/Progra~2/mingw-w64/i686-16.2.0-release-win32-dwarf-ucrt-rt_v14-rev1/mingw32/bin
 endif
 
 # Macros
@@ -76,15 +78,26 @@ DIRXPRESS        = ../Solvers/XPress/XPress_19
 XPRINC           = -I$(DIRXPRESS)
 XPRLIBS          = -L$(DIRXPRESS) -lxprl -lxprs
 
-DIRLPS           = ../Solvers/scip-3.1.1
-DIRSOPLEX        = ../Solvers/soplex-2.0.1
-SOPLEXLIB        = soplex-2.0.1.mingw.$(ARCH).gnu.opt
-NLPILIB          = nlpi.cppad-3.1.1.mingw.$(ARCH).gnu.opt
-SCIPLIB          = scip-3.1.1.mingw.$(ARCH).gnu.opt
-OBJSCIPLIB       = objscip-3.1.1.mingw.$(ARCH).gnu.opt
-LPISPXLIB        = lpispx-3.1.1.mingw.$(ARCH).gnu.opt
-SCIPINC          = -I$(DIRLPS)/src -I$(DIRSOPLEX)/src
-SCIPLIBS         = -L$(DIRLPS)/lib -L$(DIRSOPLEX)/lib -L$(DIRLPS)/lib -l$(OBJSCIPLIB) -l$(SCIPLIB) -l$(NLPILIB) -l$(LPISPXLIB) -l$(SOPLEXLIB)
+# SCIP version 3.1.1
+#DIRLPS           = ../Solvers/scip-3.1.1
+#DIRSOPLEX        = ../Solvers/soplex-2.0.1
+#SOPLEXLIB        = soplex-2.0.1.mingw.$(ARCH).gnu.opt
+#NLPILIB          = nlpi.cppad-3.1.1.mingw.$(ARCH).gnu.opt
+#SCIPLIB          = scip-3.1.1.mingw.$(ARCH).gnu.opt
+#OBJSCIPLIB       = objscip-3.1.1.mingw.$(ARCH).gnu.opt
+#LPISPXLIB        = lpispx-3.1.1.mingw.$(ARCH).gnu.opt
+#SCIPINC          = -I$(DIRLPS)/src -I$(DIRSOPLEX)/src
+#SCIPLIBS         = -L$(DIRLPS)/lib -L$(DIRSOPLEX)/lib -L$(DIRLPS)/lib -l$(OBJSCIPLIB) -l$(SCIPLIB) -l$(NLPILIB) -l$(LPISPXLIB) -l$(SOPLEXLIB)
+
+#SCIP version 10.1.0
+ifeq ($(32BIT),false)
+    DIRLPS	 = D:/Peter-Paul/Downloads/scip-10.1.0/install-mingw64
+else
+    DIRLPS	 = D:/Peter-Paul/Downloads/scip-10.1.0/install-mingw32
+endif
+SCIPLIB		= libscip
+SCIPINC         = -I$(DIRLPS)/include
+SCIPLIBS        = -L$(DIRLPS)/lib -l$(SCIPLIB)
 
 ifneq (,$(findstring CP,$(USEDSOLVERS)))
 	DEFINES += -DCPLEXV 
@@ -108,6 +121,7 @@ OBJECTS          = $(OBJECTDIR)/src/crpXmain.o $(OBJECTDIR)/src/crpXaudit.o $(OB
 
 
 CXXFLAGS         = -g -O2 -Wall $(DEFINES) $(BITS)
+CXXFLAGS	+= -fcommon # for GCC 10.1.0 to deal with old way of having definitions in multiple times included header files
 #CXXFLAGS         = -ggdb -g -Og -Wall $(DEFINES) $(BITS)
 LDLIBSOPTIONS    = $(LIBS) -static-libgcc -static-libstdc++
 

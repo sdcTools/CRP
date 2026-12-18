@@ -9,7 +9,9 @@
 /*                                                  */
 /*                                                  */
 /****************************************************/
-#include "crpglob.h"
+#ifndef __CRPGLOB_H
+    #include "crpglob.h"
+#endif
 
 #if defined(_WIN32) || defined(__WIN32__) || defined(__CYGWIN__)
     #define EXPORTFUNC __declspec(dllexport)

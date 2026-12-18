@@ -80,8 +80,8 @@ int X_CRPcloseSOLVER()
 
 
 
-int  X_CRPoptimize(lowerbound,upperbound)
-double *lowerbound,*upperbound;
+int  X_CRPoptimize(double *lowerbound, double *upperbound)
+//double *lowerbound,*upperbound;
 {
 	int status,k;
 
@@ -130,8 +130,8 @@ double *lowerbound,*upperbound;
 clock_t tttt0;
 /********************************   integer model : controlled rounding ***********************************/
 
-static int X_MIPmodel(large)
-int large;
+static int X_MIPmodel(int large)
+//int large;
 {
 	int        h,k,lb,ub,tb;
 	int        status,ncol,newnz,mipstatus;
@@ -523,13 +523,13 @@ int large;
 
 
  
-int X_CRPloadprob(nsums_,rhs_,ncells_,data_,weight_,status_,lpl_,upl_,spl_,lb_,ub_,names_,nlist_,listcell_,listcoef_,base)
-int  ncells_,nsums_,base;
-int  *nlist_,*listcell_,*weight_;
-double *data_,*lpl_,*upl_,*spl_,*lb_,*ub_,*rhs_;
-signed char *listcoef_;
-char *status_;
-char **names_;
+int X_CRPloadprob(int nsums_, double *rhs_, int ncells_, double *data_, int *weight_, char *status_, double *lpl_, double *upl_,double *spl_,double *lb_, double *ub_, char **names_, int *nlist_, int *listcell_, signed char *listcoef_, int base)
+//int  ncells_,nsums_,base;
+//int  *nlist_,*listcell_,*weight_;
+//double *data_,*lpl_,*upl_,*spl_,*lb_,*ub_,*rhs_;
+//signed char *listcoef_;
+//char *status_;
+//char **names_;
 {
      int        h,k,l;
      VARIABLE   *col;
@@ -621,8 +621,8 @@ int X_CRPfreeprob()
  
 
 
-int X_CRPprintsolution(nsolution,nstatistics)
-char *nsolution,*nstatistics;
+int X_CRPprintsolution(char *nsolution, char *nstatistics)
+//char *nsolution,*nstatistics;
 {
 	int k0,k1,k2,k,l,mini,maxi;
 	int *count;
@@ -736,8 +736,8 @@ char *nsolution,*nstatistics;
 }
 
 
-int X_CRPauditing(type)
-int type;
+int X_CRPauditing(int type)
+//int type;
 {
 	int k;
 	double *lb,*ub;
